@@ -9,7 +9,7 @@ import type { NextConfig } from "next";
  * 검사). 인젝션이 생기면 키 탈취가 가장 큰 피해이고, 같은 앱이 임의 host를
  * 못 쓰게 막으면 설정 기능이 동작하지 않는다.
  *
- * dev만 완화한 조각이 하나 있다(HMR의 ws://) — 아래 connectSrc에서 표시한다.
+ * dev만 완화한 조각이 둘 있다(HMR의 ws://, React dev의 'unsafe-eval') — 아래에서 표시한다.
  */
 const IS_PRODUCTION = process.env.NODE_ENV === "production";
 
@@ -27,7 +27,9 @@ const CONNECT_SRC = [
 const CSP = [
   "default-src 'self'",
   // Next의 인라인 스크립트·스타일(진입 번들·CSS) 때문이다.
-  "script-src 'self' 'unsafe-inline'",
+  // React는 dev에서만 eval()로 콜스택을 재구성한다(프로덕션에서는 쓰지 않는다).
+  // 'unsafe-eval'은 dev만 완화한다 — resolved.md가 허용한 "dev만 완화"다.
+  `script-src 'self' 'unsafe-inline'${IS_PRODUCTION ? "" : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   // next/font/google는 빌드 때 폰트를 내려받아 같은 출처(/_next/static)에서 제공한다.
