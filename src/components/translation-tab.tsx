@@ -414,7 +414,9 @@ export default function TranslationTab({
               invalidateInFlight();
               setDifficulty(e.target.value as Difficulty);
             }}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+            // 옵션 글이 길어("보통 — 과거/미래 시제, …") 폭을 정하지 않으면 좁은 화면에서
+            // 카드 밖으로 나간다. 카드 폭을 넘지 않게 막고, 넘치는 글은 상자 안에서 잘린다.
+            className="min-w-0 max-w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
           >
             <option value="easy">{DIFFICULTY_LABELS.easy}</option>
             <option value="normal">{DIFFICULTY_LABELS.normal}</option>
