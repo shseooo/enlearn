@@ -113,7 +113,9 @@ describe("연습 기록", () => {
     const log = loadLog();
     expect(log).toHaveLength(MAX_RECORDS);
     expect(log[log.length - 1].en).toContain(String(MAX_RECORDS + 14));
-  });
+    // 기록마다 localStorage 전체를 다시 쓰므로 느리다. 로컬은 ~2초지만 CI 러너에서
+    // 기본 5초를 넘긴 적이 있어 이 테스트만 넉넉히 준다.
+  }, 30_000);
 
   it("지난번 답을 다시 찾아준다", () => {
     logPractice(record({ answer: "Alice begin to get tired." }));
