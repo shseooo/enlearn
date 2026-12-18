@@ -10,6 +10,20 @@
   --foreground: #0f172a;
 }
 
+/*
+ * iOS Safari는 글자가 16px보다 작은 입력칸에 포커스하면 화면을 확대한다.
+ * 입력칸은 text-sm(14px)이라 터치 기기에서만 16px로 올린다.
+ * maximum-scale=1로 확대 자체를 막으면 손가락 확대(접근성)까지 막히므로 쓰지 않는다.
+ * @layer 밖에 둬야 Tailwind 유틸리티(text-sm)보다 우선한다.
+ */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
