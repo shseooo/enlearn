@@ -11,6 +11,7 @@ import { isSettingsComplete } from "@/lib/settings";
 import { askFollowUp } from "@/lib/llm";
 import { useCancellable } from "@/lib/use-cancellable";
 import ScoreGauge, { scoreVerdict } from "./score-gauge";
+import MarkdownText from "./markdown-text";
 
 function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
@@ -198,9 +199,7 @@ export default function EvaluationCard({
             {history.map((f, i) => (
               <div key={`${f.question}|${i}`} className="space-y-1 text-sm">
                 <p className="font-medium text-indigo-700">Q. {f.question}</p>
-                <p className="whitespace-pre-wrap leading-relaxed text-slate-700">
-                  {f.answer}
-                </p>
+                <MarkdownText text={f.answer} />
               </div>
             ))}
           </div>

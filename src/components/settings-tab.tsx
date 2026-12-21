@@ -1,8 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { LLMSettings } from "@/lib/types";
+import type { LLMSettings, ReasoningEffort } from "@/lib/types";
+import { REASONING_EFFORTS } from "@/lib/types";
+import { MAX_MAX_TOKENS, MIN_MAX_TOKENS, isValidMaxTokens } from "@/lib/settings";
 import { checkHost, testConnection } from "@/lib/llm";
+
+const EFFORT_LABELS: Record<ReasoningEffort, string> = {
+  minimal: "minimal — 가장 빠름·가벼움",
+  low: "low — 가벼움",
+  medium: "medium — 균형",
+  high: "high — 가장 깊게 생각 (느리고 토큰 많이 씀)",
+};
 import { useCancellable } from "@/lib/use-cancellable";
 import BackupCard from "./backup-card";
 import ProgressReset from "./progress-reset";
@@ -38,9 +47,23 @@ export default function SettingsTab({ settings, onSaved }: SettingsTabProps) {
   const host = draft.host;
   const model = draft.model;
   const apiKey = draft.apiKey;
+  const reasoningEffort = draft.reasoningEffort;
+  const maxTokens = draft.maxTokens;
 
   const hostCheck = checkHost(host);
-  const canSave = hostCheck.ok && Boolean(model.trim());
+  const maxTokensValid = maxTokens == null || isValidMaxTokens(maxTokens);
+  const canSave = hostCheck.ok && Boolean(model.trim()) && maxTokensValid;
+
+  /** effort/maxTokens를 넣되 미지정이면 키 자체를 넣지 않는다(기존 저장 형태 유지). */
+  function buildSettings(): LLMSettings {
+    return {
+      host: host.trim(),
+      model: model.trim(),
+      apiKey: apiKey.trim(),
+      ...(reasoningEffort ? { reasoningEffort } : {}),
+      ...(maxTokens != null ? { maxTokens } : {}),
+    };
+  }
 
   const savedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(
@@ -52,11 +75,7 @@ export default function SettingsTab({ settings, onSaved }: SettingsTabProps) {
 
   function handleSave() {
     if (!canSave) return;
-    const next = {
-      host: host.trim(),
-      model: model.trim(),
-      apiKey: apiKey.trim(),
-    };
+    const next = buildSettings();
     // 저장은 onSaved(store) 한 번만. localStorage를 두 번 쓰면 이벤트·재렌더도 두 번 된다.
     onSaved(next);
     setEdited(null);
@@ -75,14 +94,7 @@ export default function SettingsTab({ settings, onSaved }: SettingsTabProps) {
     const { signal } = begin();
     setTest({ status: "testing" });
     try {
-      const reply = await testConnection(
-        {
-          host: host.trim(),
-          model: model.trim(),
-          apiKey: apiKey.trim(),
-        },
-        { signal },
-      );
+      const reply = await testConnection(buildSettings(), { signal });
       if (stale() || signal.aborted) return;
       setTest({ status: "ok", message: `연결 성공! LLM 응답: ${reply}` });
     } catch (e) {
@@ -193,6 +205,62 @@ export default function SettingsTab({ settings, onSaved }: SettingsTabProps) {
             </div>
             <p className="mt-1.5 text-xs text-slate-500">
               Ollama 등 API 키가 없는 OpenAI 호환 호스트는 비워 두세요.
+            </p>
+          </div>
+
+          <div>
+            <label htmlFor="llm-effort" className="mb-1.5 block text-sm font-semibold text-slate-700">
+              Effort <span className="font-normal text-slate-400">(추론 강도, 선택)</span>
+            </label>
+            <select
+              id="llm-effort"
+              value={reasoningEffort ?? ""}
+              onChange={(e) =>
+                setEdited({
+                  ...draft,
+                  ...(e.target.value
+                    ? { reasoningEffort: e.target.value as ReasoningEffort }
+                    : { reasoningEffort: undefined }),
+                })
+              }
+              className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+            >
+              <option value="">사용 안 함 (기본값)</option>
+              {REASONING_EFFORTS.map((v) => (
+                <option key={v} value={v}>{EFFORT_LABELS[v]}</option>
+              ))}
+            </select>
+            <p className="mt-1.5 text-xs text-slate-500">
+              <code className="rounded bg-slate-100 px-1 font-mono text-[11px]">reasoning_effort</code>로 전송합니다. 추론 모델(gpt-5·o-series 등) 전용이라, 일반 모델(gpt-4o-mini 등)은 사용 안 함으로 두세요. 높을수록 깊게 생각하지만 느리고 토큰을 많이 씁니다.
+            </p>
+          </div>
+
+          <div>
+            <label htmlFor="llm-max-tokens" className="mb-1.5 block text-sm font-semibold text-slate-700">
+              최대 출력 토큰 <span className="font-normal text-slate-400">(max_tokens, 선택)</span>
+            </label>
+            <input
+              id="llm-max-tokens"
+              type="number"
+              min={MIN_MAX_TOKENS}
+              max={MAX_MAX_TOKENS}
+              step={1}
+              value={maxTokens ?? ""}
+              onChange={(e) => {
+                const raw = e.target.value;
+                if (raw === "") { setEdited({ ...draft, maxTokens: undefined }); return; }
+                const parsed = Number(raw);
+                if (Number.isInteger(parsed)) setEdited({ ...draft, maxTokens: parsed });
+              }}
+              placeholder="기본값 사용"
+              aria-invalid={!maxTokensValid}
+              aria-describedby="llm-max-tokens-help"
+              className="w-full rounded-xl border border-slate-300 p-3 font-mono text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+            />
+            <p id="llm-max-tokens-help" className={`mt-1.5 text-xs ${maxTokensValid ? "text-slate-500" : "text-rose-600"}`}>
+              {maxTokensValid
+                ? `비우면 호출별 기본값(평가 2000 · 짧은 JSON 1200 · 추가 질문 2000)을 씁니다. 지정하면 모든 요청에 이 값을 적용합니다. 답변이 도중에 잘리면 늘리세요. (${MIN_MAX_TOKENS}~${MAX_MAX_TOKENS})`
+                : `${MIN_MAX_TOKENS}~${MAX_MAX_TOKENS} 사이의 정수를 입력하거나 비워 두세요.`}
             </p>
           </div>
         </div>

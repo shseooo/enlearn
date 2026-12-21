@@ -432,7 +432,7 @@ describe("chatCompletion", () => {
     const r = await evaluateTranslation(settings, "배가 고파요.", "I am hungry.");
     expect(r.score).toBe(77);
     const [, init] = m.mock.calls[0] as [string, RequestInit];
-    expect(JSON.parse(init.body as string).max_tokens).toBe(1200);
+    expect(JSON.parse(init.body as string).max_tokens).toBe(2000);
   });
 
   it("비정상적으로 큰 성공 본문은 파싱하지 않고 안내한다", async () => {
@@ -662,7 +662,7 @@ describe("evaluateFreeWriting", () => {
     await evaluateFreeWriting(settings, "I goed to the park.");
     const [, init] = m.mock.calls[0] as [string, RequestInit];
     const body = JSON.parse(init.body as string);
-    expect(body.max_tokens).toBe(1200);
+    expect(body.max_tokens).toBe(2000);
   });
 
   it("평가 프롬프트는 스키마를 공유하되 번역 연습만 referenceTranslation을 요구한다", async () => {
@@ -789,7 +789,7 @@ describe("generateKoreanExercise", () => {
     });
     await generateKoreanExercise(settings, "easy");
     const [, init] = m.mock.calls[0] as [string, RequestInit];
-    expect(JSON.parse(init.body as string).max_tokens).toBe(700);
+    expect(JSON.parse(init.body as string).max_tokens).toBe(1200);
   });
 
   it("주제를 지정하면 요청 본문에 주제 정보가 포함된다", async () => {
@@ -857,7 +857,7 @@ describe("translateSentenceToKorean — 동화 문장의 첫 한국어 번역 (�
     expect(system).toContain("현대 한국어");
     // 원문 문장이 그대로 요청에 들어간다
     expect(user).toContain("Alice was beginning to get very tired");
-    expect(body.max_tokens).toBe(700);
+    expect(body.max_tokens).toBe(1200);
   });
 
   it("코드펜스에 싸인 응답도 같은 결과로 파싱한다", async () => {
@@ -890,6 +890,13 @@ describe("testConnection", () => {
     const [, init] = m.mock.calls[0] as [string, RequestInit];
     const body = JSON.parse(init.body as string);
     expect(body.max_tokens).toBe(64);
+  });
+
+  it("설정 effort가 있어도 연결 테스트는 reasoning_effort를 보내지 않는다", async () => {
+    const m = mockFetchOk({ choices: [{ message: { content: "ok" } }] });
+    await testConnection({ ...settings, reasoningEffort: "high" });
+    const [, init] = m.mock.calls[0] as [string, RequestInit];
+    expect(JSON.parse(init.body as string).reasoning_effort).toBeUndefined();
   });
 });
 
@@ -970,6 +977,40 @@ describe("askFollowUp", () => {
     expect(content).toContain("질문5");
     expect(content).not.toContain("질문1");
     expect(content).not.toContain("질문2");
+  });
+
+  it("설정에 maxTokens가 있으면 호출별 기본값 대신 그 값을 쓴다", async () => {
+    const m = mockFetchOk({ choices: [{ message: { content: "답" } }] });
+    await askFollowUp(
+      { ...settings, maxTokens: 4096 },
+      { original: "x" },
+      result,
+      "q",
+    );
+    const [, init] = m.mock.calls[0] as [string, RequestInit];
+    expect(JSON.parse(init.body as string).max_tokens).toBe(4096);
+  });
+
+  it("설정에 reasoningEffort가 있으면 reasoning_effort로 보내고, 없으면 보내지 않는다", async () => {
+    const withEffort = mockFetchOk({ choices: [{ message: { content: "답" } }] });
+    await askFollowUp(
+      { ...settings, reasoningEffort: "high" },
+      { original: "x" },
+      result,
+      "q",
+    );
+    expect(JSON.parse((withEffort.mock.calls[0][1] as RequestInit).body as string).reasoning_effort).toBe("high");
+
+    const without = mockFetchOk({ choices: [{ message: { content: "답" } }] });
+    await askFollowUp({ ...settings }, { original: "x" }, result, "q");
+    expect(JSON.parse((without.mock.calls[0][1] as RequestInit).body as string).reasoning_effort).toBeUndefined();
+  });
+
+  it("추가 질문 프롬프트는 Markdown 답변을 요구한다", async () => {
+    const m = mockFetchOk({ choices: [{ message: { content: "답" } }] });
+    await askFollowUp(settings, { original: "x" }, result, "q");
+    const body = JSON.parse((m.mock.calls[0][1] as RequestInit).body as string);
+    expect((body.messages[0] as { content: string }).content).toContain("Markdown");
   });
 
   it("긴 답변은 잘라서 보내고 새 질문은 그대로 보낸다", async () => {

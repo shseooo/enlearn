@@ -85,6 +85,18 @@ describe("EvaluationCard 추가 질문", () => {
     );
   });
 
+  it("마크다운 형식 답변은 렌더링되어 ** 같은 기호가 그대로 보이지 않는다", async () => {
+    askFollowUpMock.mockReset();
+    askFollowUpMock.mockResolvedValue("## 포인트\n\n- **went**는 과거형이에요.\n- 예: `I went home.`");
+    const user = userEvent.setup();
+    render(<EvaluationCard result={baseResult} settings={settings} context={context} />);
+    await user.type(screen.getByLabelText("추가 질문"), "왜 went인가요?");
+    await user.click(screen.getByRole("button", { name: "질문하기" }));
+    expect(await screen.findByText("포인트")).toBeInTheDocument();
+    expect(screen.getByText("went").tagName).toBe("STRONG");
+    expect(document.body.textContent).not.toContain("**went**");
+  });
+
   it("두 번째 질문에는 이전 질의응답이 히스토리로 전달된다", async () => {
     askFollowUpMock.mockReset();
     askFollowUpMock

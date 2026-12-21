@@ -36,6 +36,18 @@ describe("loadSettings", () => {
     expect(loadSettings()).toEqual(DEFAULT_SETTINGS);
   });
 
+  it("reasoningEffort·maxTokens를 저장하고 다시 읽는다", () => {
+    saveSettings({ host: "https://h.ai/v1", model: "m", apiKey: "k", reasoningEffort: "high", maxTokens: 4096 });
+    expect(loadSettings()).toEqual({ host: "https://h.ai/v1", model: "m", apiKey: "k", reasoningEffort: "high", maxTokens: 4096 });
+  });
+
+  it("범위 밖 effort·maxTokens는 기본값(미지정)으로 떨어뜨린다", () => {
+    window.localStorage.setItem(KEY, JSON.stringify({ host: "https://h.ai", model: "m", apiKey: "", reasoningEffort: "extreme", maxTokens: 42 }));
+    expect(loadSettings()).toEqual({ host: "https://h.ai", model: "m", apiKey: "" });
+    window.localStorage.setItem(KEY, JSON.stringify({ host: "https://h.ai", model: "m", apiKey: "", reasoningEffort: "low", maxTokens: 8193 }));
+    expect(loadSettings()).toEqual({ host: "https://h.ai", model: "m", apiKey: "", reasoningEffort: "low" });
+  });
+
   it("부분적으로만 저장된 필드도 보완한다", () => {
     window.localStorage.setItem(KEY, JSON.stringify({ host: "https://h.ai" }));
     expect(loadSettings()).toEqual({

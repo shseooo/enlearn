@@ -1,7 +1,21 @@
+/** OpenAI 호환 추론 강도(reasoning_effort). 추론 모델 전용 파라미터다. */
+export type ReasoningEffort = "minimal" | "low" | "medium" | "high";
+
+export const REASONING_EFFORTS: readonly ReasoningEffort[] = [
+  "minimal",
+  "low",
+  "medium",
+  "high",
+];
+
 export interface LLMSettings {
   host: string;
   model: string;
   apiKey: string;
+  /** 미지정이면 reasoning_effort를 보내지 않는다(일반 모델은 이 파라미터를 거부한다). */
+  reasoningEffort?: ReasoningEffort;
+  /** 미지정이면 호출 종류별 기본 max_tokens를 쓴다. 지정하면 모든 요청에 이 값을 적용한다. */
+  maxTokens?: number;
 }
 
 export interface Correction {

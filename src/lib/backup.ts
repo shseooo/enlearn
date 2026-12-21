@@ -21,7 +21,8 @@ import {
   importKoreanCache,
   importSeen,
 } from "./corpus";
-import { loadSettings, saveSettings } from "./settings";
+import { isReasoningEffort, isValidMaxTokens, loadSettings, saveSettings } from "./settings";
+import type { ReasoningEffort } from "./types";
 import { checkHost, hostWarning } from "./llm";
 import { localDateString } from "./corpus";
 import { writeFailureCount } from "./storage";
@@ -67,7 +68,15 @@ export interface RawBackupData {
   seen: Record<string, unknown>;
   koreanCache: Record<string, unknown>;
   /** API 키는 넣지 않는다. 연결 설정의 이름만 보관한다. */
-  settings?: { host: string; model: string; endpoint: string };
+  settings?: BackupSettings;
+}
+
+export interface BackupSettings {
+  host: string;
+  model: string;
+  endpoint: string;
+  reasoningEffort?: ReasoningEffort;
+  maxTokens?: number;
 }
 
 export interface RawBackupFile {
@@ -91,7 +100,7 @@ export interface BackupFile {
     srs: SrsItem[];
     seen: Record<string, string>;
     koreanCache: Record<string, CachedKorean>;
-    settings?: { host: string; model: string; endpoint: string };
+    settings?: BackupSettings;
   };
 }
 
@@ -131,7 +140,13 @@ function safeSettings(value: unknown): BackupFile["data"]["settings"] {
   const check = checkHost(host);
   // 검증되지 않은 host를 저장하면 다음 LLM 호출의 API 키가 제3자 도메인으로 간다
   if (!check.ok) return undefined;
-  return { host, model, endpoint: check.endpoint };
+  return {
+    host,
+    model,
+    endpoint: check.endpoint,
+    ...(isReasoningEffort(value.reasoningEffort) ? { reasoningEffort: value.reasoningEffort } : {}),
+    ...(isValidMaxTokens(value.maxTokens) ? { maxTokens: value.maxTokens } : {}),
+  };
 }
 
 /** http 원격 호스트 경고 (백업 미리보기·설정 화면에서 같은 문구를 쓴다) */
@@ -340,6 +355,12 @@ export function restoreBackup(
       ...current,
       host: file.data.settings.host,
       model: file.data.settings.model,
+      ...(file.data.settings.reasoningEffort
+        ? { reasoningEffort: file.data.settings.reasoningEffort }
+        : {}),
+      ...(file.data.settings.maxTokens != null
+        ? { maxTokens: file.data.settings.maxTokens }
+        : {}),
     });
     result.settingsRestored = true;
   }

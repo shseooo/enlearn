@@ -56,6 +56,31 @@ describe("SettingsTab", () => {
     expect(onSaved).toHaveBeenCalledWith(settings);
   });
 
+  it("effort와 max_tokens를 선택/입력하면 저장으로 그대로 간다", async () => {
+    const onSaved = vi.fn();
+    render(<SettingsTab settings={settings} onSaved={onSaved} />);
+    const user = userEvent.setup();
+    await user.selectOptions(screen.getByLabelText(/Effort/), "high");
+    await user.type(screen.getByLabelText(/최대 출력 토큰/), "4096");
+    await user.click(screen.getByRole("button", { name: "저장" }));
+    expect(onSaved).toHaveBeenCalledWith({ ...settings, reasoningEffort: "high", maxTokens: 4096 });
+  });
+
+  it("범위 밖 max_tokens면 저장을 막고 안내한다", async () => {
+    render(<SettingsTab settings={settings} onSaved={() => {}} />);
+    const user = userEvent.setup();
+    await user.type(screen.getByLabelText(/최대 출력 토큰/), "42");
+    expect(screen.getByRole("button", { name: "저장" })).toBeDisabled();
+    expect(screen.getByText(/256~8192/)).toBeInTheDocument();
+  });
+
+  it("effort·max_tokens가 없는 기존 설정은 그대로 저장된다", async () => {
+    const onSaved = vi.fn();
+    render(<SettingsTab settings={settings} onSaved={onSaved} />);
+    await userEvent.click(screen.getByRole("button", { name: "저장" }));
+    expect(onSaved).toHaveBeenCalledWith(settings);
+  });
+
   it("API 키가 없어도 저장·연결 테스트를 사용할 수 있다 (Ollama 등)", async () => {
     const onSaved = vi.fn();
     const keyless: LLMSettings = {

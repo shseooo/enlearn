@@ -1,4 +1,17 @@
-import type { LLMSettings } from "./types";
+import type { LLMSettings, ReasoningEffort } from "./types";
+import { REASONING_EFFORTS } from "./types";
+
+/** 설정에서 고를 수 있는 max_tokens 범위. 너무 작으면 답변이 잘리고, 과하게 크면 비용만 늘어난다. */
+export const MIN_MAX_TOKENS = 256;
+export const MAX_MAX_TOKENS = 8192;
+
+export function isReasoningEffort(value: unknown): value is ReasoningEffort {
+  return typeof value === "string" && (REASONING_EFFORTS as readonly string[]).includes(value);
+}
+
+export function isValidMaxTokens(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= MIN_MAX_TOKENS && value <= MAX_MAX_TOKENS;
+}
 import { safeSetItem } from "./storage";
 import { checkHost } from "./host";
 
@@ -25,6 +38,10 @@ function parseRaw(raw: string | null): LLMSettings {
       model:
         typeof parsed.model === "string" ? parsed.model : DEFAULT_SETTINGS.model,
       apiKey: typeof parsed.apiKey === "string" ? parsed.apiKey : "",
+      ...(isReasoningEffort(parsed.reasoningEffort)
+        ? { reasoningEffort: parsed.reasoningEffort }
+        : {}),
+      ...(isValidMaxTokens(parsed.maxTokens) ? { maxTokens: parsed.maxTokens } : {}),
     };
   } catch {
     return DEFAULT_SETTINGS;

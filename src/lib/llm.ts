@@ -5,6 +5,7 @@ import type {
   FollowUpTurn,
   KoreanExercise,
   LLMSettings,
+  ReasoningEffort,
 } from "./types";
 import { parseEvaluation, parseKoreanExercise } from "./parse";
 
@@ -126,7 +127,10 @@ export interface ChatOptions {
   /** 재시도를 포함한 전체 대기 시간 상한(ms) */
   totalBudgetMs?: number;
   temperature?: number;
+  /** 미지정이면 settings.maxTokens, 그도 없으면 호출 종류별 기본값을 쓴다. */
   maxTokens?: number;
+  /** 미지정이면 settings.reasoningEffort를 쓴다. null이면 설정이 있어도 보내지 않는다(연결 테스트). */
+  reasoningEffort?: ReasoningEffort | null;
   /** 취소 버튼 등으로 중단할 때 쓰는 신호 */
   signal?: AbortSignal;
   /** 연결 실패·429·5xx 재시도 횟수 (기본 2) */
@@ -270,7 +274,16 @@ async function requestOnce(
         model: settings.model,
         messages,
         temperature: options.temperature ?? 0.3,
-        ...(options.maxTokens != null ? { max_tokens: options.maxTokens } : {}),
+        // 설정값이 있으면 모든 요청에 우선 적용한다(답변이 잘리는 경우에 올린다).
+        ...((options.maxTokens ?? settings.maxTokens) != null
+          ? { max_tokens: options.maxTokens ?? settings.maxTokens }
+          : {}),
+        // 일반 모델(gpt-4o-mini 등)은 reasoning_effort를 거부하므로 설정이 있을 때만 보낸다.
+        ...((options.reasoningEffort === null
+          ? undefined
+          : options.reasoningEffort ?? settings.reasoningEffort) != null
+          ? { reasoning_effort: options.reasoningEffort ?? settings.reasoningEffort }
+          : {}),
         stream: false,
       }),
       signal,
@@ -406,12 +419,25 @@ function clipText(text: string, limit: number): string {
   return `${t.slice(0, limit)}…(이하 생략)`;
 }
 
-/** 호출 종류별 기본 max_tokens — 추론(reasoning) 모델은 "생각"에도 토큰을 쓴다. */
+/**
+ * 호출 종류별 기본 max_tokens — 추론(reasoning) 모델은 "생각"에도 토큰을 쓴다.
+ * max_tokens는 상한이라 일반 모델의 실제 사용량을 늘리지 않으므로, 잘림을 막기 위해 넉넉히 둔다.
+ * 사용자가 설정에서 maxTokens를 지정하면 그 값이 이 기본값을 모두 대체한다.
+ */
 const MAX_TOKENS = {
-  evaluation: 1200,
-  shortJson: 700,
-  followUp: 900,
+  evaluation: 2000,
+  shortJson: 1200,
+  followUp: 2000,
 } as const;
+
+/** 호출별 기본값보다 설정값이 먼저 온다. */
+export function effectiveMaxTokens(
+  settings: LLMSettings,
+  options: ChatOptions,
+  fallback: number,
+): number {
+  return options.maxTokens ?? settings.maxTokens ?? fallback;
+}
 
 /**
  * 답변 텍스트를 얻는다. 답변 대신 추론 조각만 온 경우는 명확한 오류로 바꾼다.
@@ -425,7 +451,7 @@ async function requestAssistantText(
 ): Promise<string> {
   const result = await chatCompletionDetailed(settings, messages, {
     ...options,
-    maxTokens: options.maxTokens ?? maxTokens,
+    maxTokens: effectiveMaxTokens(settings, options, maxTokens),
   });
   if (result.fromReasoning) {
     throw new Error(
@@ -656,7 +682,13 @@ export async function testConnection(
   const raw = await chatCompletion(
     settings,
     [{ role: "user", content: "연결 테스트입니다. ok만 답해 주세요." }],
-    { ...options, temperature: options.temperature ?? 0, maxTokens: 64 },
+    {
+      ...options,
+      temperature: options.temperature ?? 0,
+      maxTokens: 64,
+      // effort가 높으면 64토큰을 '생각'에 다 써버려 답을 못 만들 수 있다: 테스트에서는 끈다.
+      reasoningEffort: null,
+    },
   );
   return raw.trim();
 }
@@ -664,7 +696,7 @@ export async function testConnection(
 /**
  * 평가 결과에 대한 추가 질문을 LLM에 던져 답을 받는다.
  * 원문/답안 + 평가 결과 + 이전 질의응답을 컨텍스트로 함께 보낸다.
- * 답변은 순수 텍스트(피드백은 평문으로 충분)로 받는다.
+ * 답변은 화면에서 Markdown으로 렌더링되므로 Markdown으로 받는다.
  */
 export async function askFollowUp(
   settings: LLMSettings,
@@ -719,7 +751,8 @@ export async function askFollowUp(
           "너는 전문 영어 교육 교사다.",
           "아래 평가 컨텍스트에 기반해 사용자의 추가 질문을 한국어로 친절하고 구체적으로 답해라.",
           "문법 설명, 표현의 이유, 더 많은 예문, 학습 팁 등을 요청받을 수 있다.",
-          "답변은 읽기 쉽게 작성하고, 영어 예문은 그대로 인용해라.",
+          "답변은 Markdown으로 작성해라: 소제목(##), 굵은 글씨(**), 목록(- 또는 1.), 인용 블록(>)을 적절히 써라. 영어 예문은 인라인 코드(`)나 따옴표로 구분해라.",
+          "JSON이나 코드펜스로 전체 답변을 감싸지 마라.",
         ].join("\n"),
       },
       { role: "user", content: userContent },
