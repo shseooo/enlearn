@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 /*
  * 홈 화면에 앱처럼 설치하기 위한 Web App Manifest.
- * 아이콘은 임시("En" 글자)다 — public/icons/, src/app/apple-icon.png.
+ * 아이콘은 검은 배경에 흰 글씨 "EL9" — public/icons/, src/app/apple-icon.png.
  * 서비스 워커(오프라인)는 아직 없다.
  */
 export default function manifest(): MetadataRoute.Manifest {
