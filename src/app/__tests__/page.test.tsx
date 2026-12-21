@@ -13,7 +13,8 @@ describe("앱 셸", () => {
   it("탭은 tablist / tab / tabpanel 규칙을 따른다", () => {
     render(<Home />);
     expect(screen.getByRole("tablist")).toBeInTheDocument();
-    expect(screen.getAllByRole("tab")).toHaveLength(4);
+    expect(screen.getAllByRole("tab")).toHaveLength(5);
+    expect(screen.getByRole("tab", { name: /단어 학습/ })).toBeInTheDocument();
 
     expect(screen.getByRole("tab", { name: /자유 작성/ })).toHaveAttribute(
       "aria-selected",

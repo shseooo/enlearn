@@ -10,16 +10,18 @@ import {
 } from "@/lib/settings";
 import FreeWritingTab from "@/components/free-writing-tab";
 import TranslationTab from "@/components/translation-tab";
+import WordTab from "@/components/word-tab";
 import ReviewTab from "@/components/review-tab";
 import SettingsTab from "@/components/settings-tab";
 import StorageWarning from "@/components/storage-warning";
 import TabWarning from "@/components/tab-warning";
 
-type TabId = "free" | "translate" | "review" | "settings";
+type TabId = "free" | "translate" | "words" | "review" | "settings";
 
 const TABS: { id: TabId; label: string; icon: string }[] = [
   { id: "free", label: "자유 작성", icon: "✍️" },
   { id: "translate", label: "번역 연습", icon: "📝" },
+  { id: "words", label: "단어 학습", icon: "🔤" },
   { id: "review", label: "복습", icon: "📆" },
   { id: "settings", label: "설정", icon: "⚙️" },
 ];
@@ -141,6 +143,7 @@ export default function Home() {
                 onGoSettings={() => setTab("settings")}
               />
             )}
+            {t.id === "words" && <WordTab />}
             {t.id === "review" && (
               <ReviewTab
                 settings={settings}

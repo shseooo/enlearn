@@ -1,0 +1,1202 @@
+[
+  {
+    "cat": "daily",
+    "p": "Could you ____, please?",
+    "ko": "부탁해요. ~해 주시겠어요?",
+    "ex": "Could you open the window, please?",
+    "exk": "창문 좀 열어 주시겠어요?",
+    "note": "정중한 요청. 명령보다 부드럽습니다.",
+    "fill": "Could you ____ the window, please?",
+    "ans": "open"
+  },
+  {
+    "cat": "daily",
+    "p": "How are you ____?",
+    "ko": "어떻게 지내세요?",
+    "ex": "How are you today?",
+    "exk": "오늘 어떻게 지내세요?",
+    "note": "일상 대화의 인사. 답은 I am fine, thank you.",
+    "fill": "How are you ____?",
+    "ans": "today"
+  },
+  {
+    "cat": "daily",
+    "p": "Let me ____.",
+    "ko": "제가 ~할게요.",
+    "ex": "Let me help you with that.",
+    "exk": "제가 그거 도와드릴게요.",
+    "note": "먼저 나서서 돕겠다는 표현.",
+    "fill": "Let me ____ you with that.",
+    "ans": "help"
+  },
+  {
+    "cat": "daily",
+    "p": "Would you ____?",
+    "ko": "~해 주시겠어요?",
+    "ex": "Would you pass me the salt, please?",
+    "exk": "소금 좀 건네 주시겠어요?",
+    "note": "Could you 보다 더 정중한 요청.",
+    "fill": "Would you ____ me the salt, please?",
+    "ans": "pass"
+  },
+  {
+    "cat": "daily",
+    "p": "I was wondering ____.",
+    "ko": "혹시 ~인지 궁금합니다.",
+    "ex": "I was wondering if you have any plans tonight.",
+    "exk": "오늘 밤 혹시 계획이 있는지 궁금합니다.",
+    "note": "정중하게 물어볼 때 쓰는 완곡한 표현.",
+    "fill": "I was wondering if you have any ____ tonight.",
+    "ans": "plans"
+  },
+  {
+    "cat": "daily",
+    "p": "That sounds ____.",
+    "ko": "그건 ~하게 들려요.",
+    "ex": "That sounds great!",
+    "exk": "그거 정말 좋게 들려요!",
+    "note": "상대의 이야기에 긍정적으로 반응할 때.",
+    "fill": "That sounds ____!",
+    "ans": "great"
+  },
+  {
+    "cat": "daily",
+    "p": "I can't ____.",
+    "ko": "저는 못 해요.",
+    "ex": "I can't make it tonight.",
+    "exk": "오늘 밤은 참석 못 해요.",
+    "note": "정중하게 거절하거나 할 수 없음을 말할 때.",
+    "fill": "I can't ____ it tonight.",
+    "ans": "make"
+  },
+  {
+    "cat": "daily",
+    "p": "Let me think ____.",
+    "ko": "잠시 생각해 볼게요.",
+    "ex": "Let me think about it.",
+    "exk": "한 번 생각해 볼게요.",
+    "note": "바로 답하기 전에 시간을 벌 때.",
+    "fill": "Let me think ____ it.",
+    "ans": "about"
+  },
+  {
+    "cat": "daily",
+    "p": "How about ____?",
+    "ko": "~ 어때요?",
+    "ex": "How about going for a walk?",
+    "exk": "산책 가는 거 어때요?",
+    "note": "제안할 때.",
+    "fill": "How about ____ for a walk?",
+    "ans": "going"
+  },
+  {
+    "cat": "daily",
+    "p": "Could I ____?",
+    "ko": "제가 ~해도 될까요?",
+    "ex": "Could I use your pen?",
+    "exk": "볼펜 좀 써도 될까요?",
+    "note": "허락을 구할 때.",
+    "fill": "Could I ____ your pen?",
+    "ans": "use"
+  },
+  {
+    "cat": "daily",
+    "p": "I hope ____.",
+    "ko": "~하기를 바랍니다.",
+    "ex": "I hope you have a nice weekend.",
+    "exk": "좋은 주말 보내세요.",
+    "note": "안부나 바람을 전할 때.",
+    "fill": "I hope you have a nice ____.",
+    "ans": "weekend"
+  },
+  {
+    "cat": "daily",
+    "p": "It depends ____.",
+    "ko": "~에 따라 달라요.",
+    "ex": "It depends on the weather.",
+    "exk": "날씨에 따라 달라요.",
+    "note": "조건에 따라 달라서 단정할 수 없을 때.",
+    "fill": "It depends ____ the weather.",
+    "ans": "on"
+  },
+  {
+    "cat": "daily",
+    "p": "Never mind.",
+    "ko": "괜찮아요. 신경 쓰지 마세요.",
+    "ex": "Never mind, I will do it myself.",
+    "exk": "괜찮아요, 제가 직접 할게요.",
+    "note": "상대를 안심시키거나 실수를 가볍게 넘길 때.",
+    "fill": "Never ____.",
+    "ans": "mind"
+  },
+  {
+    "cat": "daily",
+    "p": "I am sorry ____.",
+    "ko": "미안해요.",
+    "ex": "I am sorry I am late.",
+    "exk": "늦어서 미안해요.",
+    "note": "사과할 때.",
+    "fill": "I am sorry I am ____.",
+    "ans": "late"
+  },
+  {
+    "cat": "daily",
+    "p": "See you ____.",
+    "ko": "~에 봐요.",
+    "ex": "See you tomorrow!",
+    "exk": "내일 봐요!",
+    "note": "헤어질 때.",
+    "fill": "See you ____!",
+    "ans": "tomorrow"
+  },
+  {
+    "cat": "daily",
+    "p": "What do you think ____?",
+    "ko": "어떻게 생각하세요?",
+    "ex": "What do you think of this idea?",
+    "exk": "이 아이디어는 어떻게 생각하세요?",
+    "note": "상대의 의견을 물을 때.",
+    "fill": "What do you think ____ this idea?",
+    "ans": "of"
+  },
+  {
+    "cat": "daily",
+    "p": "I agree ____.",
+    "ko": "전 동의해요.",
+    "ex": "I agree with you.",
+    "exk": "당신과 동의해요.",
+    "note": "의견에 동의할 때.",
+    "fill": "I agree ____ you.",
+    "ans": "with"
+  },
+  {
+    "cat": "daily",
+    "p": "I disagree ____.",
+    "ko": "전 이견이 있어요.",
+    "ex": "I disagree with that.",
+    "exk": "그건 전 이견이 있어요.",
+    "note": "부드럽게 반대할 때.",
+    "fill": "I disagree ____ that.",
+    "ans": "with"
+  },
+  {
+    "cat": "daily",
+    "p": "No problem.",
+    "ko": "문제없어요.",
+    "ex": "No problem. I will bring it.",
+    "exk": "문제없어요. 제가 가져올게요.",
+    "note": "요청에 수락하거나 안심시킬 때.",
+    "fill": "No ____.",
+    "ans": "problem"
+  },
+  {
+    "cat": "daily",
+    "p": "Let us ____.",
+    "ko": "우리 ~하자.",
+    "ex": "Let us start now.",
+    "exk": "이제 시작하자.",
+    "note": "함께 뭔가를 하자고 제안할 때.",
+    "fill": "Let us ____ now.",
+    "ans": "start"
+  },
+  {
+    "cat": "daily",
+    "p": "I am looking forward ____.",
+    "ko": "~을 기대하고 있어요.",
+    "ex": "I am looking forward to meeting you.",
+    "exk": "당신을 만나기를 기대하고 있어요.",
+    "note": "기대감을 표현할 때.",
+    "fill": "I am looking forward ____ meeting you.",
+    "ans": "to"
+  },
+  {
+    "cat": "daily",
+    "p": "It is up to ____.",
+    "ko": "~에게 달려 있어요.",
+    "ex": "It is up to you.",
+    "exk": "당신에게 달려 있어요.",
+    "note": "선택을 상대에게 맡길 때.",
+    "fill": "It is up to ____.",
+    "ans": "you"
+  },
+  {
+    "cat": "daily",
+    "p": "I am not sure ____.",
+    "ko": "잘 모르겠어요.",
+    "ex": "I am not sure about the time.",
+    "exk": "시간은 잘 모르겠어요.",
+    "note": "확신하지 못할 때.",
+    "fill": "I am not sure ____ the time.",
+    "ans": "about"
+  },
+  {
+    "cat": "daily",
+    "p": "Take your time.",
+    "ko": "천천히 하세요.",
+    "ex": "Take your time, there is no rush.",
+    "exk": "서두르지 말고 천천히 하세요.",
+    "note": "상대에게 압박이 없음을 전할 때.",
+    "fill": "Take your ____.",
+    "ans": "time"
+  },
+  {
+    "cat": "business",
+    "p": "Could you please ____?",
+    "ko": "부탁해요. ~ 해 주시겠어요?",
+    "ex": "Could you please send me the report by Friday?",
+    "exk": "금요일까지 보고서를 보내 주시겠어요?",
+    "note": "이메일과 업무 요청의 기본 정중한 표현.",
+    "fill": "Could you please ____ me the report by Friday?",
+    "ans": "send"
+  },
+  {
+    "cat": "business",
+    "p": "I would like ____.",
+    "ko": "저는 ~하고 싶습니다.",
+    "ex": "I would like to schedule a meeting next week.",
+    "exk": "다음 주에 회의를 잡고 싶습니다.",
+    "note": "요청이나 의향을 정중하게 표현할 때.",
+    "fill": "I would like ____ schedule a meeting next week.",
+    "ans": "to"
+  },
+  {
+    "cat": "business",
+    "p": "Thank you for ____.",
+    "ko": "~해 주셔서 감사합니다.",
+    "ex": "Thank you for your help.",
+    "exk": "도와주셔서 감사합니다.",
+    "note": "감사를 전할 때.",
+    "fill": "Thank you ____ your help.",
+    "ans": "for"
+  },
+  {
+    "cat": "business",
+    "p": "I am writing ____.",
+    "ko": "저는 ~함에 있어서 글을 씁니다.",
+    "ex": "I am writing to confirm our meeting.",
+    "exk": "회의 일정을 확인하기 위해 글을 씁니다.",
+    "note": "비즈니스 이메일 첫 문장에 자주 쓰임.",
+    "fill": "I am writing ____ confirm our meeting.",
+    "ans": "to"
+  },
+  {
+    "cat": "business",
+    "p": "Looking forward ____.",
+    "ko": "~을 기다립니다.",
+    "ex": "Looking forward to hearing from you.",
+    "exk": "회신을 기다리고 있습니다.",
+    "note": "이메일 마무리 인사.",
+    "fill": "Looking forward ____ hearing from you.",
+    "ans": "to"
+  },
+  {
+    "cat": "business",
+    "p": "Please let me know ____.",
+    "ko": "알려 주세요.",
+    "ex": "Please let me know if you have any questions.",
+    "exk": "궁금한 점이 있으면 알려 주세요.",
+    "note": "이메일 마무리에서 흔히 쓰는 표현.",
+    "fill": "Please let me know if you have any ____.",
+    "ans": "questions"
+  },
+  {
+    "cat": "business",
+    "p": "I will get back to you ____.",
+    "ko": "~까지 답하겠습니다.",
+    "ex": "I will get back to you by tomorrow.",
+    "exk": "내일까지 답하겠습니다.",
+    "note": "답변을 미루며 정중하게 약속할 때.",
+    "fill": "I will get back to you ____ tomorrow.",
+    "ans": "by"
+  },
+  {
+    "cat": "business",
+    "p": "Please find ____.",
+    "ko": "첨부된 파일을 확인해 주세요.",
+    "ex": "Please find the invoice attached.",
+    "exk": "첨부된 송장을 확인해 주세요.",
+    "note": "첨부를 보낼 때.",
+    "fill": "Please find the invoice ____.",
+    "ans": "attached"
+  },
+  {
+    "cat": "business",
+    "p": "As soon as possible.",
+    "ko": "가능한 한 빨리.",
+    "ex": "Please reply as soon as possible.",
+    "exk": "가능한 한 빨리 답해 주세요.",
+    "note": "긴급도를 정중하게 표현.",
+    "fill": "Please reply as soon as ____.",
+    "ans": "possible"
+  },
+  {
+    "cat": "business",
+    "p": "Could you ____ by ____?",
+    "ko": "~까지 ~ 해 주시겠어요?",
+    "ex": "Could you review the draft by Wednesday?",
+    "exk": "수요일까지 초안을 검토해 주시겠어요?",
+    "note": "마감일을 정해 요청할 때.",
+    "fill": "Could you review the draft ____ Wednesday?",
+    "ans": "by"
+  },
+  {
+    "cat": "business",
+    "p": "I would appreciate ____.",
+    "ko": "~이면 감사하겠습니다.",
+    "ex": "I would appreciate it if you could confirm.",
+    "exk": "확인해 주시면 감사하겠습니다.",
+    "note": "요청을 매우 정중하게 표현.",
+    "fill": "I would appreciate it if you could ____.",
+    "ans": "confirm"
+  },
+  {
+    "cat": "business",
+    "p": "Please do not ____.",
+    "ko": "~하지 말아 주세요.",
+    "ex": "Please do not hesitate to contact me.",
+    "exk": "편하게 연락해 주세요.",
+    "note": "비즈니스 이메일에서 흔히 쓰는 정중한 표현.",
+    "fill": "Please do not hesitate ____ contact me.",
+    "ans": "to"
+  },
+  {
+    "cat": "business",
+    "p": "Let me ____.",
+    "ko": "제가 ~하겠습니다.",
+    "ex": "Let me take care of that.",
+    "exk": "제가 처리하겠습니다.",
+    "note": "맡겠다고 약속할 때.",
+    "fill": "Let me ____ care of that.",
+    "ans": "take"
+  },
+  {
+    "cat": "business",
+    "p": "We need ____.",
+    "ko": "우리에게 ~이 필요합니다.",
+    "ex": "We need to finalize the budget this week.",
+    "exk": "이번 주에 예산을 확정해야 합니다.",
+    "note": "필요성을 전달할 때.",
+    "fill": "We need ____ finalize the budget this week.",
+    "ans": "to"
+  },
+  {
+    "cat": "business",
+    "p": "I would like to ____.",
+    "ko": "저는 ~하고 싶습니다.",
+    "ex": "I would like to propose a new approach.",
+    "exk": "새로운 방식을 제안하고 싶습니다.",
+    "note": "제안할 때.",
+    "fill": "I would like to ____ a new approach.",
+    "ans": "propose"
+  },
+  {
+    "cat": "business",
+    "p": "Please advise ____.",
+    "ko": "알려 주세요.",
+    "ex": "Please advise on the next steps.",
+    "exk": "다음 단계를 알려 주세요.",
+    "note": "안내를 요청할 때.",
+    "fill": "Please advise ____ the next steps.",
+    "ans": "on"
+  },
+  {
+    "cat": "business",
+    "p": "To be honest, ____.",
+    "ko": "솔직히 말하면,",
+    "ex": "To be honest, the deadline is tight.",
+    "exk": "솔직히 말하면 마감일이 촉박합니다.",
+    "note": "솔직한 의견을 전할 때.",
+    "fill": "To be honest, the deadline is ____.",
+    "ans": "tight"
+  },
+  {
+    "cat": "business",
+    "p": "I am following up ____.",
+    "ko": "~에 대해 다시 확인합니다.",
+    "ex": "I am following up on my previous email.",
+    "exk": "이전 이메일에 대해 다시 확인합니다.",
+    "note": "답변이 없을 때 정중하게 재촉할 때.",
+    "fill": "I am following up ____ my previous email.",
+    "ans": "on"
+  },
+  {
+    "cat": "business",
+    "p": "Please confirm ____.",
+    "ko": "확인해 주세요.",
+    "ex": "Please confirm your attendance.",
+    "exk": "참석 여부를 확인해 주세요.",
+    "note": "확인을 요청할 때.",
+    "fill": "Please confirm your ____.",
+    "ans": "attendance"
+  },
+  {
+    "cat": "business",
+    "p": "I am afraid ____.",
+    "ko": "안타깝지만",
+    "ex": "I am afraid I cannot make the meeting.",
+    "exk": "아쉽지만 회의에 참석할 수 없습니다.",
+    "note": "거절을 부드럽게 전달할 때.",
+    "fill": "I am afraid I cannot ____ the meeting.",
+    "ans": "make"
+  },
+  {
+    "cat": "business",
+    "p": "Let us touch base ____.",
+    "ko": "~에 다시 연락합시다.",
+    "ex": "Let us touch base next week.",
+    "exk": "다음 주에 다시 연락합시다.",
+    "note": "다음 접촉 시점을 정할 때.",
+    "fill": "Let us touch base ____ week.",
+    "ans": "next"
+  },
+  {
+    "cat": "business",
+    "p": "I will follow up ____.",
+    "ko": "~에 대해 다시 연락하겠습니다.",
+    "ex": "I will follow up on this issue.",
+    "exk": "이 문제에 대해 다시 연락하겠습니다.",
+    "note": "추후 확인을 약속할 때.",
+    "fill": "I will follow up ____ this issue.",
+    "ans": "on"
+  },
+  {
+    "cat": "business",
+    "p": "Could we ____?",
+    "ko": "~할 수 있을까요?",
+    "ex": "Could we move the meeting to 3 p.m.?",
+    "exk": "회의를 오후 3시로 옮길 수 있을까요?",
+    "note": "일정을 조정할 때.",
+    "fill": "Could we ____ the meeting to 3 p.m.?",
+    "ans": "move"
+  },
+  {
+    "cat": "business",
+    "p": "Please send ____.",
+    "ko": "보내 주세요.",
+    "ex": "Please send me the updated file.",
+    "exk": "업데이트된 파일을 보내 주세요.",
+    "note": "자료 요청할 때.",
+    "fill": "Please send me the updated ____.",
+    "ans": "file"
+  },
+  {
+    "cat": "prompt",
+    "p": "Act as ____.",
+    "ko": "~처럼 행동해 주세요.",
+    "ex": "Act as an expert copywriter.",
+    "exk": "전문 카피라이터처럼 행동해 주세요.",
+    "note": "역할 부여로 답변의 톤과 수준을 정할 때.",
+    "fill": "Act as an expert ____.",
+    "ans": "copywriter"
+  },
+  {
+    "cat": "prompt",
+    "p": "Write ____ in ____.",
+    "ko": "~을 ~로 작성해 주세요.",
+    "ex": "Write a product description in Korean.",
+    "exk": "한국어로 제품 설명을 작성해 주세요.",
+    "note": "언어와 형식을 지정할 때.",
+    "fill": "Write a product description ____ Korean.",
+    "ans": "in"
+  },
+  {
+    "cat": "prompt",
+    "p": "Summarize ____ in ____ sentences.",
+    "ko": "~을 ~문장으로 요약해 주세요.",
+    "ex": "Summarize this article in three sentences.",
+    "exk": "이 기사를 세 문장으로 요약해 주세요.",
+    "note": "길이를 제한할 때.",
+    "fill": "Summarize this article in three ____.",
+    "ans": "sentences"
+  },
+  {
+    "cat": "prompt",
+    "p": "Explain ____ like ____.",
+    "ko": "~처럼 ~을 설명해 주세요.",
+    "ex": "Explain quantum computing like I am ten years old.",
+    "exk": "열 살 아이가 이해할 수 있게 양자컴퓨팅을 설명해 주세요.",
+    "note": "난이도를 낮출 때.",
+    "fill": "Explain quantum computing like I am ten years ____.",
+    "ans": "old"
+  },
+  {
+    "cat": "prompt",
+    "p": "Give me ____ examples of ____.",
+    "ko": "~의 예시를 ~개 알려 주세요.",
+    "ex": "Give me five examples of marketing channels.",
+    "exk": "마케팅 채널의 예시를 다섯 개 알려 주세요.",
+    "note": "개수를 지정할 때.",
+    "fill": "Give me five examples of marketing ____.",
+    "ans": "channels"
+  },
+  {
+    "cat": "prompt",
+    "p": "Use ____ tone.",
+    "ko": "~한 어조로 작성해 주세요.",
+    "ex": "Use a professional tone.",
+    "exk": "전문적인 어조로 작성해 주세요.",
+    "note": "톤을 지정할 때.",
+    "fill": "Use a professional ____.",
+    "ans": "tone"
+  },
+  {
+    "cat": "prompt",
+    "p": "Only use ____.",
+    "ko": "~만 사용해 주세요.",
+    "ex": "Only use bullet points.",
+    "exk": "불릿 포인트만 사용해 주세요.",
+    "note": "형식을 제한할 때.",
+    "fill": "Only use bullet ____.",
+    "ans": "points"
+  },
+  {
+    "cat": "prompt",
+    "p": "Do not ____.",
+    "ko": "~하지 말아 주세요.",
+    "ex": "Do not use technical jargon.",
+    "exk": "전문 용어를 사용하지 말아 주세요.",
+    "note": "제외할 내용을 명시할 때.",
+    "fill": "Do not use technical ____.",
+    "ans": "jargon"
+  },
+  {
+    "cat": "prompt",
+    "p": "Step by step, ____.",
+    "ko": "단계별로 ~해 주세요.",
+    "ex": "Step by step, explain how to set up the server.",
+    "exk": "단계별로 서버 설정 방법을 설명해 주세요.",
+    "note": "순서를 요구할 때.",
+    "fill": "Step by step, explain how to ____ the server.",
+    "ans": "set up"
+  },
+  {
+    "cat": "prompt",
+    "p": "In a table format, ____.",
+    "ko": "표 형식으로 ~해 주세요.",
+    "ex": "In a table format, compare the two plans.",
+    "exk": "표 형식으로 두 요금제를 비교해 주세요.",
+    "note": "출력 형식을 지정할 때.",
+    "fill": "In a table format, compare the two ____.",
+    "ans": "plans"
+  },
+  {
+    "cat": "prompt",
+    "p": "Rewrite ____ for ____.",
+    "ko": "~을 ~에 맞게 다시 작성해 주세요.",
+    "ex": "Rewrite this email for a formal audience.",
+    "exk": "이 이메일을 격식 있는 독자에 맞게 다시 작성해 주세요.",
+    "note": "대상에 맞게 조정할 때.",
+    "fill": "Rewrite this email for a formal ____.",
+    "ans": "audience"
+  },
+  {
+    "cat": "prompt",
+    "p": "Based on ____, ____.",
+    "ko": "~을 바탕으로 ~해 주세요.",
+    "ex": "Based on the data above, write a summary.",
+    "exk": "위 데이터를 바탕으로 요약을 작성해 주세요.",
+    "note": "근거 자료를 지정할 때.",
+    "fill": "Based on the data above, write a ____.",
+    "ans": "summary"
+  },
+  {
+    "cat": "prompt",
+    "p": "Make it ____.",
+    "ko": "더 ~하게 만들어 주세요.",
+    "ex": "Make it shorter and clearer.",
+    "exk": "더 짧고 명확하게 만들어 주세요.",
+    "note": "수정 방향을 지시할 때.",
+    "fill": "Make it shorter and ____.",
+    "ans": "clearer"
+  },
+  {
+    "cat": "prompt",
+    "p": "Ask me ____ before ____.",
+    "ko": "~하기 전에 ~ 물어 주세요.",
+    "ex": "Ask me clarifying questions before writing.",
+    "exk": "작성하기 전에 확인 질문을 해 주세요.",
+    "note": "확인 과정을 넣을 때.",
+    "fill": "Ask me clarifying ____ before writing.",
+    "ans": "questions"
+  },
+  {
+    "cat": "prompt",
+    "p": "Keep it ____.",
+    "ko": "~하게 유지해 주세요.",
+    "ex": "Keep it under 200 words.",
+    "exk": "200단어 이내로 유지해 주세요.",
+    "note": "길이 또는 범위를 제한할 때.",
+    "fill": "Keep it under 200 ____.",
+    "ans": "words"
+  },
+  {
+    "cat": "prompt",
+    "p": "Provide ____.",
+    "ko": "~을 제공해 주세요.",
+    "ex": "Provide pros and cons.",
+    "exk": "장단점을 제공해 주세요.",
+    "note": "구성 요소를 지정할 때.",
+    "fill": "Provide pros and ____.",
+    "ans": "cons"
+  },
+  {
+    "cat": "prompt",
+    "p": "Focus on ____.",
+    "ko": "~에 집중해 주세요.",
+    "ex": "Focus on customer satisfaction.",
+    "exk": "고객 만족에 집중해 주세요.",
+    "note": "우선순위를 정할 때.",
+    "fill": "Focus ____ customer satisfaction.",
+    "ans": "on"
+  },
+  {
+    "cat": "prompt",
+    "p": "Avoid ____.",
+    "ko": "~을 피해 주세요.",
+    "ex": "Avoid repeating the same points.",
+    "exk": "같은 내용을 반복하지 마세요.",
+    "note": "피하고 싶은 내용을 명시할 때.",
+    "fill": "Avoid repeating the same ____.",
+    "ans": "points"
+  },
+  {
+    "cat": "prompt",
+    "p": "Here is an example: ____",
+    "ko": "예시는 다음과 같습니다.",
+    "ex": "Here is an example: \"We are excited to announce...\"",
+    "exk": "예시는 다음과 같습니다: \"We are excited to announce...\"",
+    "note": "원하는 스타일을 보여줄 때.",
+    "fill": "Here is an ____: \"We are excited to announce...\"",
+    "ans": "example"
+  },
+  {
+    "cat": "prompt",
+    "p": "Generate ____ options for ____.",
+    "ko": "~에 대한 ~개의 옵션을 생성해 주세요.",
+    "ex": "Generate three options for a headline.",
+    "exk": "헤드라인에 대한 세 가지 옵션을 생성해 주세요.",
+    "note": "여러 선택지를 요청할 때.",
+    "fill": "Generate three options for a ____.",
+    "ans": "headline"
+  },
+  {
+    "cat": "prompt",
+    "p": "Translate ____ into ____.",
+    "ko": "~을 ~로 번역해 주세요.",
+    "ex": "Translate this sentence into English.",
+    "exk": "이 문장을 영어로 번역해 주세요.",
+    "note": "번역 대상과 언어를 지정할 때.",
+    "fill": "Translate this sentence into ____.",
+    "ans": "English"
+  },
+  {
+    "cat": "prompt",
+    "p": "List ____ from ____ to ____.",
+    "ko": "~을 ~에서 ~ 순으로 나열해 주세요.",
+    "ex": "List the tasks from most urgent to least urgent.",
+    "exk": "업무를 가장 긴급한 것부터 가장 긴급하지 않은 것 순으로 나열해 주세요.",
+    "note": "정렬 기준을 지정할 때.",
+    "fill": "List the tasks from most urgent to least ____.",
+    "ans": "urgent"
+  },
+  {
+    "cat": "prompt",
+    "p": "In the style of ____, ____.",
+    "ko": "~의 스타일로 ~해 주세요.",
+    "ex": "In the style of a news article, summarize the report.",
+    "exk": "뉴스 기사 스타일로 보고서를 요약해 주세요.",
+    "note": "스타일을 지정할 때.",
+    "fill": "In the style of a news article, ____ the report.",
+    "ans": "summarize"
+  },
+  {
+    "cat": "prompt",
+    "p": "If you are unsure, ____.",
+    "ko": "확신이 없으면 ~해 주세요.",
+    "ex": "If you are unsure, say so and ask me.",
+    "exk": "확신이 없으면 그렇게 말하고 물어 주세요.",
+    "note": "불확실한 경우의 행동을 정할 때.",
+    "fill": "If you are unsure, say so and ____ me.",
+    "ans": "ask"
+  },
+  {
+    "cat": "daily",
+    "p": "What is up?",
+    "ko": "잘 지내? 무슨 일이야?",
+    "ex": "What is up?",
+    "exk": "잘 지내? 무슨 일이야?",
+    "note": "가벼운 안부 질문.",
+    "fill": "What is ____?",
+    "ans": "up"
+  },
+  {
+    "cat": "daily",
+    "p": "I am just kidding.",
+    "ko": "농담이야.",
+    "ex": "I am just kidding.",
+    "exk": "농담이야.",
+    "note": "농담임을 밝힐 때.",
+    "fill": "I am just ____.",
+    "ans": "kidding"
+  },
+  {
+    "cat": "daily",
+    "p": "Sounds good.",
+    "ko": "좋아요.",
+    "ex": "That sounds good.",
+    "exk": "그거 좋아요.",
+    "note": "제안이나 약속에 수락할 때.",
+    "fill": "That ____ good.",
+    "ans": "sounds"
+  },
+  {
+    "cat": "daily",
+    "p": "I have no idea.",
+    "ko": "모르겠어.",
+    "ex": "I have no idea where he lives.",
+    "exk": "그가 어디 사는지는 모르겠어.",
+    "note": "전혀 모를 때.",
+    "fill": "I have no ____.",
+    "ans": "idea"
+  },
+  {
+    "cat": "daily",
+    "p": "Hang on a second.",
+    "ko": "잠깐만.",
+    "ex": "Hang on a second, I will check.",
+    "exk": "잠깐만, 확인해 볼게.",
+    "note": "잠깐 기다리게 할 때.",
+    "fill": "Hang on a ____.",
+    "ans": "second"
+  },
+  {
+    "cat": "daily",
+    "p": "I am running late.",
+    "ko": "늦을 것 같아.",
+    "ex": "I am running late for the bus.",
+    "exk": "버스에 늦을 것 같아.",
+    "note": "지각을 예고할 때.",
+    "fill": "I am running ____.",
+    "ans": "late"
+  },
+  {
+    "cat": "daily",
+    "p": "Could you repeat that?",
+    "ko": "다시 말해 주시겠어요?",
+    "ex": "Could you repeat that, please?",
+    "exk": "다시 말해 주시겠어요?",
+    "note": "못 들었을 때.",
+    "fill": "Could you ____ that?",
+    "ans": "repeat"
+  },
+  {
+    "cat": "daily",
+    "p": "I do not get it.",
+    "ko": "이해 못 했어.",
+    "ex": "I do not get it.",
+    "exk": "못 이해했어.",
+    "note": "이해가 안 될 때.",
+    "fill": "I do not get ____.",
+    "ans": "it"
+  },
+  {
+    "cat": "daily",
+    "p": "What are you up to?",
+    "ko": "요즘 뭐 해?",
+    "ex": "What are you up to this weekend?",
+    "exk": "이번 주말에 뭐 해?",
+    "note": "가벼운 안부 질문.",
+    "fill": "What are you up ____?",
+    "ans": "to"
+  },
+  {
+    "cat": "daily",
+    "p": "I am starving.",
+    "ko": "배가 너무 고파.",
+    "ex": "I am starving. Let us eat.",
+    "exk": "배가 너무 고파. 먹으러 가자.",
+    "note": "배고픔을 과장할 때.",
+    "fill": "I am ____.",
+    "ans": "starving"
+  },
+  {
+    "cat": "daily",
+    "p": "I will think about it.",
+    "ko": "한 번 생각해 볼게요.",
+    "ex": "I will think about it and let you know.",
+    "exk": "한 번 생각해 보고 알려드릴게요.",
+    "note": "결정하기 전에 시간을 벌 때.",
+    "fill": "I will think ____ it and let you know.",
+    "ans": "about"
+  },
+  {
+    "cat": "daily",
+    "p": "That is exactly what I thought.",
+    "ko": "딱 내가 생각한 것과 같아.",
+    "ex": "That is exactly what I thought.",
+    "exk": "딱 내가 생각한 것과 같아.",
+    "note": "의견이 일치할 때.",
+    "fill": "That is exactly what I ____.",
+    "ans": "thought"
+  },
+  {
+    "cat": "daily",
+    "p": "I am fine, thanks.",
+    "ko": "잘 지내, 고마워.",
+    "ex": "How are you? I am fine, thanks.",
+    "exk": "잘 지내? 잘 지내, 고마워.",
+    "note": "안부 질문에 답할 때.",
+    "fill": "I am fine, ____.",
+    "ans": "thanks"
+  },
+  {
+    "cat": "daily",
+    "p": "No worries.",
+    "ko": "걱정 마. 괜찮아.",
+    "ex": "No worries, take your time.",
+    "exk": "걱정 마, 천천히 해.",
+    "note": "안심시키거나 수락할 때.",
+    "fill": "No ____.",
+    "ans": "worries"
+  },
+  {
+    "cat": "daily",
+    "p": "I am sorry to hear that.",
+    "ko": "안타깝네요.",
+    "ex": "I am sorry to hear that.",
+    "exk": "안타깝네요.",
+    "note": "상대의 안좋은 소식에 공감할 때.",
+    "fill": "I am sorry ____ hear that.",
+    "ans": "to"
+  },
+  {
+    "cat": "daily",
+    "p": "What time is it?",
+    "ko": "몇 시예요?",
+    "ex": "What time is it in Seoul?",
+    "exk": "서울은 몇 시예요?",
+    "note": "시간을 물을 때.",
+    "fill": "What time is ____?",
+    "ans": "it"
+  },
+  {
+    "cat": "business",
+    "p": "Please send me the details.",
+    "ko": "세부 정보를 보내 주세요.",
+    "ex": "Please send me the details by email.",
+    "exk": "이메일로 세부 정보를 보내 주세요.",
+    "note": "정보 요청.",
+    "fill": "Please send me the ____.",
+    "ans": "details"
+  },
+  {
+    "cat": "business",
+    "p": "I will follow up on this.",
+    "ko": "이건 제가 다시 확인하겠습니다.",
+    "ex": "I will follow up on this later today.",
+    "exk": "이건 오늘 나중에 다시 확인하겠습니다.",
+    "note": "추후 확인 약속.",
+    "fill": "I will follow up ____ this.",
+    "ans": "on"
+  },
+  {
+    "cat": "business",
+    "p": "Please let me know your availability.",
+    "ko": "일정 가능 여부를 알려 주세요.",
+    "ex": "Please let me know your availability next week.",
+    "exk": "다음 주 일정 가능 여부를 알려 주세요.",
+    "note": "일정 확인 요청.",
+    "fill": "Please let me know your ____.",
+    "ans": "availability"
+  },
+  {
+    "cat": "business",
+    "p": "I would like to confirm ____.",
+    "ko": "~을 확인하고 싶습니다.",
+    "ex": "I would like to confirm the delivery date.",
+    "exk": "납품일을 확인하고 싶습니다.",
+    "note": "확인 요청.",
+    "fill": "I would like to confirm the delivery ____.",
+    "ans": "date"
+  },
+  {
+    "cat": "business",
+    "p": "Thank you in advance.",
+    "ko": "미리 감사합니다.",
+    "ex": "Thank you in advance for your help.",
+    "exk": "미리 도와주셔서 감사합니다.",
+    "note": "미리 감사를 전할 때.",
+    "fill": "Thank you in ____.",
+    "ans": "advance"
+  },
+  {
+    "cat": "business",
+    "p": "Could you clarify ____?",
+    "ko": "~을 명확히 설명해 주시겠어요?",
+    "ex": "Could you clarify the deadline?",
+    "exk": "마감일을 명확히 설명해 주시겠어요?",
+    "note": "불분명한 점을 확인 요청할 때.",
+    "fill": "Could you clarify the ____?",
+    "ans": "deadline"
+  },
+  {
+    "cat": "business",
+    "p": "I apologize for ____.",
+    "ko": "~해서 사과합니다.",
+    "ex": "I apologize for the delay.",
+    "exk": "지연되어 사과합니다.",
+    "note": "사과할 때.",
+    "fill": "I apologize for the ____.",
+    "ans": "delay"
+  },
+  {
+    "cat": "business",
+    "p": "Please keep me ____.",
+    "ko": "저에게 알려 주세요.",
+    "ex": "Please keep me posted on the progress.",
+    "exk": "진행 상황을 알려 주세요.",
+    "note": "진행 상황 공유 요청.",
+    "fill": "Please keep me ____ on the progress.",
+    "ans": "posted"
+  },
+  {
+    "cat": "business",
+    "p": "I am currently ____.",
+    "ko": "현재 ~하고 있습니다.",
+    "ex": "I am currently working on the report.",
+    "exk": "현재 보고서를 작성하고 있습니다.",
+    "note": "현재 작업 중임을 알릴 때.",
+    "fill": "I am currently ____ on the report.",
+    "ans": "working"
+  },
+  {
+    "cat": "business",
+    "p": "We appreciate ____.",
+    "ko": "~에 감사합니다.",
+    "ex": "We appreciate your patience.",
+    "exk": "인내해 주셔서 감사합니다.",
+    "note": "조직 차원에서 감사.",
+    "fill": "We appreciate your ____.",
+    "ans": "patience"
+  },
+  {
+    "cat": "business",
+    "p": "Please schedule ____.",
+    "ko": "~을 예약해 주세요.",
+    "ex": "Please schedule a call for next week.",
+    "exk": "다음 주에 전화를 예약해 주세요.",
+    "note": "일정 예약 요청.",
+    "fill": "Please schedule a call ____ next week.",
+    "ans": "for"
+  },
+  {
+    "cat": "business",
+    "p": "I will review ____.",
+    "ko": "~을 검토하겠습니다.",
+    "ex": "I will review the proposal tomorrow.",
+    "exk": "내일 제안서를 검토하겠습니다.",
+    "note": "검토 약속.",
+    "fill": "I will review the proposal ____.",
+    "ans": "tomorrow"
+  },
+  {
+    "cat": "business",
+    "p": "Please note ____.",
+    "ko": "참고해 주세요.",
+    "ex": "Please note the new deadline.",
+    "exk": "새 마감일을 참고해 주세요.",
+    "note": "주의사항 전달.",
+    "fill": "Please note the new ____.",
+    "ans": "deadline"
+  },
+  {
+    "cat": "business",
+    "p": "I am reaching out ____.",
+    "ko": "~에 대해 연락드립니다.",
+    "ex": "I am reaching out about the contract.",
+    "exk": "계약에 대해 연락드립니다.",
+    "note": "이메일 도입 문구.",
+    "fill": "I am reaching out ____ the contract.",
+    "ans": "about"
+  },
+  {
+    "cat": "business",
+    "p": "Please find my ____.",
+    "ko": "제 ~를 확인해 주세요.",
+    "ex": "Please find my signature below.",
+    "exk": "아래에 제 서명을 확인해 주세요.",
+    "note": "서명과 첨부 안내.",
+    "fill": "Please find my ____ below.",
+    "ans": "signature"
+  },
+  {
+    "cat": "business",
+    "p": "Could you please ____?",
+    "ko": "부탁합니다. ~ 해 주시겠어요?",
+    "ex": "Could you please forward this to the team?",
+    "exk": "팀에 이걸 전달해 주시겠어요?",
+    "note": "정중한 요청.",
+    "fill": "Could you please ____ this to the team?",
+    "ans": "forward"
+  },
+  {
+    "cat": "prompt",
+    "p": "Provide a brief ____.",
+    "ko": "간략한 ~을 제공해 주세요.",
+    "ex": "Provide a brief summary.",
+    "exk": "간략한 요약을 제공해 주세요.",
+    "note": "짧은 답변 요청.",
+    "fill": "Provide a brief ____.",
+    "ans": "summary"
+  },
+  {
+    "cat": "prompt",
+    "p": "Write in the first person.",
+    "ko": "1인칭으로 작성해 주세요.",
+    "ex": "Write in the first person.",
+    "exk": "1인칭으로 작성해 주세요.",
+    "note": "화자를 지정할 때.",
+    "fill": "Write in the first ____.",
+    "ans": "person"
+  },
+  {
+    "cat": "prompt",
+    "p": "Explain the ____.",
+    "ko": "~을 설명해 주세요.",
+    "ex": "Explain the difference between the two.",
+    "exk": "둘의 차이를 설명해 주세요.",
+    "note": "차이 설명 요청.",
+    "fill": "Explain the ____ between the two.",
+    "ans": "difference"
+  },
+  {
+    "cat": "prompt",
+    "p": "Give me a ____.",
+    "ko": "~을 알려 주세요.",
+    "ex": "Give me a quick overview.",
+    "exk": "간략한 개요를 알려 주세요.",
+    "note": "개요 요청.",
+    "fill": "Give me a quick ____.",
+    "ans": "overview"
+  },
+  {
+    "cat": "prompt",
+    "p": "Use simple language.",
+    "ko": "쉬운 언어로 작성해 주세요.",
+    "ex": "Use simple language and short sentences.",
+    "exk": "쉬운 언어로 짧은 문장 쓰세요.",
+    "note": "난이도 조절.",
+    "fill": "Use simple ____.",
+    "ans": "language"
+  },
+  {
+    "cat": "prompt",
+    "p": "Prioritize ____.",
+    "ko": "~을 우선시해 주세요.",
+    "ex": "Prioritize accuracy over speed.",
+    "exk": "정확성을 속도보다 우선시해 주세요.",
+    "note": "우선순위 지정.",
+    "fill": "Prioritize ____ over speed.",
+    "ans": "accuracy"
+  },
+  {
+    "cat": "prompt",
+    "p": "Return only ____.",
+    "ko": "~만 반환해 주세요.",
+    "ex": "Return only the final answer.",
+    "exk": "최종 답변만 반환해 주세요.",
+    "note": "출력 제한.",
+    "fill": "Return only the final ____.",
+    "ans": "answer"
+  },
+  {
+    "cat": "prompt",
+    "p": "Format as ____.",
+    "ko": "~ 형식으로 작성해 주세요.",
+    "ex": "Format as a numbered list.",
+    "exk": "번호 목록 형식으로 작성해 주세요.",
+    "note": "형식 지정.",
+    "fill": "Format as a numbered ____.",
+    "ans": "list"
+  },
+  {
+    "cat": "prompt",
+    "p": "Check for ____.",
+    "ko": "~을 확인해 주세요.",
+    "ex": "Check for grammar mistakes.",
+    "exk": "문법 오류를 확인해 주세요.",
+    "note": "검토 요청.",
+    "fill": "Check for grammar ____.",
+    "ans": "mistakes"
+  },
+  {
+    "cat": "prompt",
+    "p": "Summarize the key ____.",
+    "ko": "핵심 ~을 요약해 주세요.",
+    "ex": "Summarize the key points.",
+    "exk": "핵심 포인트를 요약해 주세요.",
+    "note": "핵심만 추출 요청.",
+    "fill": "Summarize the key ____.",
+    "ans": "points"
+  },
+  {
+    "cat": "prompt",
+    "p": "Write a ____ about ____.",
+    "ko": "~에 대한 ~을 작성해 주세요.",
+    "ex": "Write a blog post about coffee.",
+    "exk": "커피에 대한 블로그 글을 작성해 주세요.",
+    "note": "글쓰기 요청.",
+    "fill": "Write a blog ____ about coffee.",
+    "ans": "post"
+  },
+  {
+    "cat": "prompt",
+    "p": "Compare and contrast ____.",
+    "ko": "~을 비교해 주세요.",
+    "ex": "Compare and contrast the two approaches.",
+    "exk": "두 방식을 비교해 주세요.",
+    "note": "비교 분석 요청.",
+    "fill": "Compare and contrast the two ____.",
+    "ans": "approaches"
+  },
+  {
+    "cat": "prompt",
+    "p": "List the ____.",
+    "ko": "~을 나열해 주세요.",
+    "ex": "List the main benefits.",
+    "exk": "주요 혜택을 나열해 주세요.",
+    "note": "목록 요청.",
+    "fill": "List the main ____.",
+    "ans": "benefits"
+  },
+  {
+    "cat": "prompt",
+    "p": "Rewrite in a ____ voice.",
+    "ko": "~한 어조로 다시 작성해 주세요.",
+    "ex": "Rewrite in a friendly voice.",
+    "exk": "친근한 어조로 다시 작성해 주세요.",
+    "note": "톤 조정.",
+    "fill": "Rewrite in a friendly ____.",
+    "ans": "voice"
+  },
+  {
+    "cat": "prompt",
+    "p": "Do not include ____.",
+    "ko": "~을 포함하지 말아 주세요.",
+    "ex": "Do not include personal opinions.",
+    "exk": "개인적인 의견을 포함하지 말아 주세요.",
+    "note": "제외 요청.",
+    "fill": "Do not include personal ____.",
+    "ans": "opinions"
+  },
+  {
+    "cat": "prompt",
+    "p": "Generate a ____.",
+    "ko": "~을 생성해 주세요.",
+    "ex": "Generate a catchy headline.",
+    "exk": "눈에 띄는 헤드라인을 생성해 주세요.",
+    "note": "생성 요청.",
+    "fill": "Generate a catchy ____.",
+    "ans": "headline"
+  }
+]
