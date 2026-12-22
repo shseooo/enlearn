@@ -19,9 +19,10 @@ import TabWarning from "@/components/tab-warning";
 type TabId = "free" | "translate" | "words" | "review" | "settings";
 
 const TABS: { id: TabId; label: string }[] = [
-  { id: "free", label: "자유 작성" },
-  { id: "translate", label: "번역 연습" },
-  { id: "words", label: "단어 학습" },
+  // 좁은 화면에서 한 줄로 들어가면 "자유 작 / 성"처럼 깨진다 — 2글자씩 두 줄로 개행한다.
+  { id: "free", label: "자유\n작성" },
+  { id: "translate", label: "번역\n연습" },
+  { id: "words", label: "단어\n학습" },
   { id: "review", label: "복습" },
   { id: "settings", label: "설정" },
 ];
@@ -96,8 +97,10 @@ export default function Home() {
                 onKeyDown={(e) => onTabKeyDown(e, i)}
                 aria-selected={tab === t.id}
                 aria-controls={`panel-${t.id}`}
+                // 보기는 두 줄, 스크린 리더·테스트에는 공백으로 붙은 이름
+                aria-label={t.label.replace(/\n/g, " ")}
                 tabIndex={tab === t.id ? 0 : -1}
-                className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition ${
+                className={`flex-1 whitespace-pre-line rounded-lg px-3 py-2 text-sm font-semibold leading-tight transition ${
                   tab === t.id
                     ? "bg-white text-indigo-700 shadow-sm"
                     : "text-slate-500 hover:text-slate-700"
