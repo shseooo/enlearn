@@ -18,12 +18,12 @@ import TabWarning from "@/components/tab-warning";
 
 type TabId = "free" | "translate" | "words" | "review" | "settings";
 
-const TABS: { id: TabId; label: string; icon: string }[] = [
-  { id: "free", label: "자유 작성", icon: "✍️" },
-  { id: "translate", label: "번역 연습", icon: "📝" },
-  { id: "words", label: "단어 학습", icon: "🔤" },
-  { id: "review", label: "복습", icon: "📆" },
-  { id: "settings", label: "설정", icon: "⚙️" },
+const TABS: { id: TabId; label: string }[] = [
+  { id: "free", label: "자유 작성" },
+  { id: "translate", label: "번역 연습" },
+  { id: "words", label: "단어 학습" },
+  { id: "review", label: "복습" },
+  { id: "settings", label: "설정" },
 ];
 
 /**
@@ -103,9 +103,6 @@ export default function Home() {
                     : "text-slate-500 hover:text-slate-700"
                 }`}
               >
-                <span className="mr-1.5" aria-hidden>
-                  {t.icon}
-                </span>
                 {t.label}
               </button>
             ))}
